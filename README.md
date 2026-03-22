@@ -1,16 +1,48 @@
-# React + Vite
+# To-Do List (React)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A small to-do app built with React. Tasks are saved in the browser with **local storage**, so your list survives refreshes and new visits on the same origin.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Add tasks** — type in the field and press **ADD** (empty input is ignored).
+- **Mark complete** — click a row to toggle done / not done (strikethrough when done).
+- **Delete** — use the trash icon on a task to remove it.
+- **Persistence** — the list is stored under the `todos` key in `localStorage` as JSON (`id`, `text`, `isComplete`).
 
-## React Compiler
+## Tech stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- [React](https://react.dev/) 19  
+- [Vite](https://vite.dev/) 8  
+- [Tailwind CSS](https://tailwindcss.com/) 4 (via `@tailwindcss/vite`)
 
-## Expanding the ESLint configuration
+## Getting started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+**Requirements:** Node.js (current LTS is a good choice).
+
+```bash
+npm install
+npm run dev
+```
+
+Then open the URL Vite prints (usually `http://localhost:5173`).
+
+### Other scripts
+
+| Command        | Description              |
+| --------------- | ------------------------ |
+| `npm run dev`   | Start dev server with HMR |
+| `npm run build` | Production build to `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm run lint`  | Run ESLint               |
+
+## Project layout
+
+- `src/App.jsx` — root layout and background.
+- `src/components/Todo.jsx` — list state, `localStorage` sync, add / toggle / delete.
+- `src/components/TodoItem.jsx` — single row UI and interactions.
+- `src/main.jsx` — app entry.
+- `src/assets/` — icons used in the UI (if present in your clone).
+
+## Clearing saved data
+
+To reset the list, remove the `todos` entry from your browser’s storage for this site (DevTools → Application → Local Storage), or run `localStorage.removeItem('todos')` in the console on the app’s origin.
